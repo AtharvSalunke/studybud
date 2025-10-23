@@ -3,8 +3,25 @@ from django.http import HttpResponse
 
 # Create your views here.
 
-def home(request):
-    return render(request, 'home.html')
+rooms = [
 
-def room(request):
-    return render(request, 'room.html')
+    {
+        'id': 1,
+        'name': "Atharv"
+    },
+    {
+        'id': 2,
+        'name': "John"
+    },
+    {
+        'id': 3,
+        'name': "Doe"
+    }
+]
+
+def home(request):
+    context = {'rooms': rooms}
+    return render(request, 'base/home.html', context)
+
+def room(request, pk):
+    return render(request, 'base/room.html')
