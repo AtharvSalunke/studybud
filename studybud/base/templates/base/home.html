@@ -11,7 +11,9 @@
             {% for room in rooms %}
 
             <div>
-                <h5>  {{room.id}} -- {{room.name}}  </h5>
+                <h5>
+                    <a href="{% url 'ROOM' room.id %}">{{ room.id }} -- {{ room.name }}</a>
+                </h5>
             </div>
 
             {% endfor %}
